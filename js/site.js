@@ -47,6 +47,8 @@
   var burger = D.querySelector(".burger");
   if (burger) burger.addEventListener("click", function () {
     var open = D.body.classList.toggle("menu-open");
+    var navEl = D.querySelector(".nav");
+    if (navEl && top && matchMedia("(max-width: 720px)").matches) navEl.style.top = top.offsetHeight + "px";
     burger.setAttribute("aria-expanded", String(open));
   });
 

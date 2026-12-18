@@ -699,3 +699,18 @@ html[dir="rtl"] .xi { place-items: center start; }
 .xrow:hover { padding-inline: 0; }
 .pixkey { margin: 0 0 10px !important; font: 600 12px var(--deco); letter-spacing: .12em; color: var(--gold); }
 .pixkey b { color: var(--ink); letter-spacing: .04em; margin-inline-start: 6px; }
+/* v20: phones — name + menu button on top, languages on their own slim row (no overlap) */
+@media (max-width: 720px) {
+  .top .wrap { flex-wrap: wrap; height: auto; gap: 8px 12px; padding-block: 12px 10px; }
+  .brand { order: 1; font-size: 17px; letter-spacing: .1em; gap: 10px; min-width: 0; }
+  .brand .awd { height: 21px; }
+  .burger { order: 2; margin-inline-start: auto; }
+  .langs { order: 3; padding: 2px; }
+  .langs button { min-width: 40px; height: 28px; }
+  .nav { inset: 108px 0 0 0; }
+  html { scroll-padding-top: 120px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 15px; letter-spacing: .08em; }
+  .brand .awd { height: 19px; }
+}
