@@ -714,3 +714,6 @@ html[dir="rtl"] .xi { place-items: center start; }
   .brand { font-size: 15px; letter-spacing: .08em; }
   .brand .awd { height: 19px; }
 }
+/* v21: the open phone menu scrolls on its own; the page behind stays still */
+.menu-open .nav { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 40px; }
+.menu-open .top { background: var(--bg); }

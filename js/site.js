@@ -45,12 +45,31 @@
   function onScroll() { if (top) top.classList.toggle("solid", window.scrollY > 40); }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   var burger = D.querySelector(".burger");
-  if (burger) burger.addEventListener("click", function () {
-    var open = D.body.classList.toggle("menu-open");
+  var lockY = 0;
+  /* freeze the page behind the open menu (works on iPhone Safari too) */
+  function lockScroll(on) {
+    var b = D.body;
+    if (on) {
+      lockY = window.scrollY;
+      b.style.position = "fixed"; b.style.top = -lockY + "px"; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%";
+    } else {
+      b.style.position = ""; b.style.top = ""; b.style.left = ""; b.style.right = ""; b.style.width = "";
+      window.scrollTo({ top: lockY, left: 0, behavior: "instant" });
+    }
+  }
+  function setMenu(open) {
+    if (D.body.classList.contains("menu-open") === open) return;
+    D.body.classList.toggle("menu-open", open);
+    if (burger) burger.setAttribute("aria-expanded", String(open));
     var navEl = D.querySelector(".nav");
-    if (navEl && top && matchMedia("(max-width: 720px)").matches) navEl.style.top = top.offsetHeight + "px";
-    burger.setAttribute("aria-expanded", String(open));
-  });
+    if (open && navEl && top && matchMedia("(max-width: 720px)").matches) navEl.style.top = top.offsetHeight + "px";
+    lockScroll(open);
+  }
+  if (burger) burger.addEventListener("click", function () { setMenu(!D.body.classList.contains("menu-open")); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  /* close the menu if the screen grows past phone size (e.g. rotating to landscape) */
+  matchMedia("(max-width: 1120px)").addEventListener("change", function (m) { if (!m.matches) setMenu(false); });
+  addEventListener("pageshow", function () { setMenu(false); });
 
   /* ---------- missing photos fall back to titled frames ---------- */
   function guard(img) {
